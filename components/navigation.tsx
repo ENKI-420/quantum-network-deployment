@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Network, Target, Home, Github } from "lucide-react";
+import { Network, Target, Home, Github, Shield } from "lucide-react";
 
 export function Navigation() {
   const pathname = usePathname();
@@ -11,6 +11,7 @@ export function Navigation() {
     { href: "/", label: "Home", icon: Home },
     { href: "/network", label: "Network", icon: Network },
     { href: "/redteam", label: "Red Team", icon: Target },
+    { href: "/qslice", label: "Q-SLICE", icon: Shield },
   ];
 
   return (
@@ -39,6 +40,8 @@ export function Navigation() {
                     isActive
                       ? link.href === "/redteam"
                         ? "bg-redteam-500/20 text-redteam-400"
+                        : link.href === "/qslice"
+                        ? "bg-purple-500/20 text-purple-400"
                         : "bg-quantum-500/20 text-quantum-400"
                       : "text-gray-400 hover:text-white hover:bg-gray-800"
                   }`}
